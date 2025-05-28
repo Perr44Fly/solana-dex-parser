@@ -141,7 +141,7 @@ export class JupiterLimitOrderV2Parser extends BaseParser {
     const balance =
       event.inputMint == TOKENS.SOL
         ? this.adapter.getAccountSolBalanceChanges().get(user)
-        : this.adapter.getAccountTokenBalanceChanges().get(user)?.get(event.inputMint);
+        : this.adapter.getAccountTokenBalanceChanges(true).get(user)?.get(event.inputMint);
 
     if (!balance) return [];
 
